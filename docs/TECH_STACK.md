@@ -9,6 +9,8 @@ Prefer popular, well-supported libraries to custom code, such as for the data ta
 
 For now it runs locally. Later, Supabase will provide sign-in and the database, and the app will be deployed to Render.
 
+Initial installation of tools and dependencies may need internet access. After setup, starting and using the app, including resetting sample data, must work offline. Bundle fonts, icons and other runtime assets locally; normal startup must not download dependencies or run online update checks.
+
 Commands are npm scripts in a `package.json` at the repo root, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows:
 
 - `npm run dev` starts the backend and the frontend together

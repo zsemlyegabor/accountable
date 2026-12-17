@@ -26,6 +26,8 @@ The color scheme for this product:
 
 Use Sea Green, Marigold and Coral when three things sit side by side, such as pipeline stages or chart series. Add Cerulean fourth and Raspberry fifth.
 
+Darker versions of the brand colors are allowed where needed to make small text and labels readable. This includes darkening a colored button's background for a white label. Keep the color's character and use the base palette for accents and chart fills. Check each final text/background combination: ordinary text needs at least 4.5:1 contrast, and large text at least 3:1. White on the base Cerulean or Raspberry does not meet the ordinary-text target; use a darker fill for small white labels or Midnight text on a pale surface.
+
 ## Surfaces
 
 - **Light mode**: page background `#F0F4F5`, white panels and cards
