@@ -1,0 +1,36 @@
+import { test, expect } from "@playwright/test";
+
+test("deal activity stays with captured contact after reassignment", async ({ page, request }) => {
+  const org = await (await request.post("/api/organizations", { data: { name: "History Company" } })).json();
+  const alice = await (await request.post("/api/contacts", { data: { name: "History Alice" } })).json();
+  const bob = await (await request.post("/api/contacts", { data: { name: "History Bob" } })).json();
+  const deal = await (await request.post("/api/deals", { data: { name: "History Sale", organization_id: org.id, main_contact_id: alice.id, expected_close_date: "2030-01-01" } })).json();
+  await page.goto(`/deals/${deal.id}`);
+  await page.getByRole("button", { name: "Log activity" }).click();
+  let dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Type").selectOption("Call");
+  await dialog.getByLabel("Description").fill("Alice call");
+  await dialog.getByLabel("Follow-up date").fill("2030-02-01");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Alice call")).toBeVisible();
+  expect((await request.patch(`/api/deals/${deal.id}`, { data: { main_contact_id: bob.id, stage: "Proposal" } })).status()).toBe(200);
+  await page.reload();
+  await page.getByRole("button", { name: "Log activity" }).click();
+  dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Type").selectOption("Email");
+  await dialog.getByLabel("Description").fill("Bob email");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Alice call")).toBeVisible();
+  await expect(page.getByText("Bob email")).toBeVisible();
+  await expect(page.getByText("Moved from New to Proposal")).toBeVisible();
+  await page.goto(`/contacts/${alice.id}`);
+  await expect(page.getByText("Alice call")).toBeVisible();
+  await expect(page.getByText("Bob email")).toHaveCount(0);
+  await page.getByRole("button", { name: "Edit Alice call" }).click();
+  await page.getByRole("dialog").getByLabel("Follow-up done").check();
+  await page.getByRole("dialog").getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Follow-up: 2030-02-01 - Done")).toBeVisible();
+  await page.goto(`/contacts/${bob.id}`);
+  await expect(page.getByText("Bob email")).toBeVisible();
+  await expect(page.getByText("Alice call")).toHaveCount(0);
+});

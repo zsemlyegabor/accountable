@@ -1,0 +1,1 @@
+{"name":"accountable","private":true,"type":"module","workspaces":["frontend"],"scripts":{"dev":"node scripts/dev.mjs","test":"node scripts/test.mjs","seed":"node scripts/seed.mjs"},"devDependencies":{"@playwright/test":"1.66.0"}}
