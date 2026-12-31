@@ -1,5 +1,7 @@
 # Current status (2026-12-31)
 
+Repository guidance now points to `docs/STANDARDS.md`, and the review policy checks changes against it. This was documentation-only work; no application tests were run.
+
 The product specification is now the primary product reference, with the original MVP intent and plan collected under `docs/changes/mvp/`. Repository and review guidance now describe the change-folder workflow and flag code missing from the specification. This was documentation-only work; no application tests were run.
 
 The local CRM now has a dashboard, organizations, contacts, deals, activity timelines and an ordered pipeline. It initializes a new SQLite database with sample records, preserves existing data on restart, and supports an explicit reset. The sections below are a chronological record; this current status supersedes earlier entries describing placeholders.

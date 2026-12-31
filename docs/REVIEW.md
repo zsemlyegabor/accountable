@@ -9,6 +9,7 @@ Make a separate pass over every change for each of these:
 
 - **Bugs:** the code does what it's meant to, including when something goes wrong.
 - **Security:** no secrets or personal data are exposed, and nobody can do what they shouldn't.
+- **Standards:** check changes against `docs/STANDARDS.md`.
 - **Matches spec.md and the current change plan:** the change does what those documents say, with nothing missing and nothing extra.
 - Flag code that `docs/spec.md` does not describe.
 
