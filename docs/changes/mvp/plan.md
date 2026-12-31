@@ -1,6 +1,6 @@
 ## Files that change
 
-This plan implements [intent.md](intent.md) and [spec.md](spec.md), using [TECH_STACK.md](TECH_STACK.md) and the [brand guidelines](../.agents/skills/brand/SKILL.md). Application implementation has not started. Paths below are proposed new files or file groups unless marked as existing; tests are planned, not passing results.
+This plan implements [intent.md](intent.md) and [spec.md](../../spec.md), using [TECH_STACK.md](../../TECH_STACK.md) and the [brand guidelines](../../../.agents/skills/brand/SKILL.md). Application implementation has not started. Paths below are proposed new files or file groups unless marked as existing; tests are planned, not passing results.
 
 | Files | Planned responsibility |
 | --- | --- |
@@ -21,7 +21,7 @@ This plan implements [intent.md](intent.md) and [spec.md](spec.md), using [TECH_
 | `frontend/public/fonts/`, `frontend/public/icons/` | Locally served assets and applicable licenses. Existing licensed mockup fonts may be reused. |
 | `frontend/src/**/*.test.ts`, `frontend/src/**/*.test.tsx`, `frontend/src/test/` | Vitest behavior tests, fixtures and test setup. |
 | `playwright.config.ts`, `e2e/fixtures/`, `e2e/*.spec.ts` | Installed Google Chrome, isolated app processes/ports/databases and browser acceptance tests. |
-| `docs/plan.md`, `docs/STATUS.md` (existing status file) | This plan; phase completion, setup/run instructions, database location, verification evidence and limitations. |
+| `docs/changes/mvp/plan.md`, `docs/STATUS.md` (existing status file) | This plan; phase completion, setup/run instructions, database location, verification evidence and limitations. |
 
 Keep the course `README.md`, community contributions and mockup sources unchanged. The mockups are visual references, not an existing CRM backend or durable UI. Do not introduce authentication, hosted services, deployment or other deferred features.
 

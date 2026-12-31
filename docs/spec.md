@@ -1,36 +1,12 @@
-# Accountable MVP specification
-
-## Concerns
-
-No unresolved concerns remain from this review. The decisions below are confirmed; other implementation details in this specification are design choices within the intent and technology constraints.
-
-### Confirmed decisions
-
-Confirmed during concern review: contacts cannot be deleted. This applies to every contact list and detail page and to the API. Organization deletion continues to keep its contacts and deals and clear their organization links. The explicit sample-data reset remains a whole-database operation, not a contact deletion feature.
-
-Also confirmed: deleting a deal removes its notes, calls, emails, follow-ups and stage history, including their appearances in contact timelines and on the dashboard. Keep its organization and contacts, and explain these consequences in the deletion confirmation.
-
-Every deal must have exactly one main contact. This is required on creation and cannot be cleared when editing; the UI, API and database must enforce it.
-
-Creating a deal also requires an existing organization. If its organization is later deleted, retain the deal without that link and allow further editing or reassignment to another organization. This deletion exception does not permit creating a deal without an organization.
-
-When a deal's main contact changes, earlier activities stay in the original contact's history. Newly logged activities appear under the new contact. All remain in the deal timeline until explicitly deleted. The captured-contact rule below is confirmed.
-
-The stage probability defaults in section 3 are confirmed: New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100% and Lost 0%.
-
-Closing an open deal as Won or Lost defaults its actual close date to today in the user's timezone, and the user may edit that date. Keep the expected close date separately. A deal created directly in a closed stage has the same editable default unless an actual date is supplied. Reopening either closed stage clears the actual date and keeps the original expected date; closing it again applies the editable default for that day. Switching directly between Won and Lost keeps the existing actual date, including a manually edited date, and it remains editable. These date rules are confirmed.
-
-The dashboard pipeline chart is confirmed to show each stage's current total deal value. Historical conversion rates and cumulative stage throughput are outside this chart's scope.
-
-Darker versions of the brand colors are confirmed as acceptable where needed for readable small text and labels, including darker button fills behind white labels. The brand skill and visual rules below reflect this decision; contrast remains an implementation check rather than an unresolved design concern.
-
-Initial installation of tools and dependencies may need internet access. After installation, starting and using the app must work fully offline. Bundle fonts, icons and all other runtime assets locally; document setup separately from the single start command. This offline boundary is confirmed.
+# Accountable product specification
 
 ## 1. Purpose and scope
 
-Accountable gives one salesperson a local sales CRM: companies, people, sales opportunities, customer history and follow-ups in one place. A useful daily session starts with the dashboard, finds a customer, records a conversation, updates a deal and leaves a clear next action.
+Small businesses often keep customer and sales information in spreadsheets, inboxes and people's heads. This makes it hard to see which organizations and contacts they deal with, what's in the sales pipeline, what happened last with a customer and what needs doing next.
 
-This specification implements [intent.md](intent.md), follows [TECH_STACK.md](TECH_STACK.md), and uses the [brand skill](../.agents/skills/brand/SKILL.md) as the visual authority. The intent controls product scope; the stack controls technology. Decisions here fill implementation gaps without changing either.
+Accountable is a business management system intended to grow into a full Business OS, including ERP. Today it gives one salesperson a local sales CRM: companies, people, sales opportunities, customer history and follow-ups in one place. A useful daily session starts with the dashboard, finds a customer, records a conversation, updates a deal and leaves a clear next action.
+
+This specification describes the product and its requirements. It follows [TECH_STACK.md](TECH_STACK.md) and uses the [brand skill](../.agents/skills/brand/SKILL.md) for visual guidance. Implementation status and verification limitations are recorded in [STATUS.md](STATUS.md).
 
 The MVP has five navigation sections: Dashboard, Organizations, Contacts, Deals and Pipeline. It supports one person on one computer, in a laptop or desktop browser, in light mode. All business data lives in a local SQLite database.
 
@@ -82,7 +58,7 @@ Represent money as integer USD cents throughout persistence and API boundaries. 
 
 ### Stages, probabilities and dates
 
-Stages are fixed and ordered. These default probabilities are confirmed in the intent:
+Stages are fixed and ordered. The default probabilities are:
 
 | Stage | State | Default probability |
 | --- | --- | --- |

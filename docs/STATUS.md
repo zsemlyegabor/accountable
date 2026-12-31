@@ -1,4 +1,6 @@
-# Current status (2026-12-22)
+# Current status (2026-12-31)
+
+The product specification is now the primary product reference, with the original MVP intent and plan collected under `docs/changes/mvp/`. Repository and review guidance now describe the change-folder workflow and flag code missing from the specification. This was documentation-only work; no application tests were run.
 
 The local CRM now has a dashboard, organizations, contacts, deals, activity timelines and an ordered pipeline. It initializes a new SQLite database with sample records, preserves existing data on restart, and supports an explicit reset. The sections below are a chronological record; this current status supersedes earlier entries describing placeholders.
 
@@ -24,11 +26,11 @@ Implementation has not yet started. The repository has a Codex configuration for
 
 The repository also includes a project-level `frontend-skill` based on OpenAI's frontend design guidance.
 
-The intent interview clarified three behaviors, now recorded in `docs/intent.md` and its success criteria: contacts can be saved without an organization; deleting an organization keeps its contacts and deals and removes their organization link; activities logged on a deal also appear in the timeline of its main contact when logged.
+The intent interview clarified three behaviors, now recorded in `docs/changes/mvp/intent.md` and its success criteria: contacts can be saved without an organization; deleting an organization keeps its contacts and deals and removes their organization link; activities logged on a deal also appear in the timeline of its main contact when logged.
 
 `docs/spec.md` now defines the MVP requirements, screen and interaction design following the brand, data and API design, business rules, sample data, and completion checks. All concerns raised in the specification review are resolved, and its opening section records the confirmed decisions. Application implementation has not started.
 
-Concern review confirmed that contacts cannot be deleted. `docs/intent.md` and `docs/spec.md` now apply this rule to requirements, table/detail actions, the API and verification checks. Organization and deal deletion must preserve contacts. The explicit sample-data reset remains available.
+Concern review confirmed that contacts cannot be deleted. `docs/changes/mvp/intent.md` and `docs/spec.md` now apply this rule to requirements, table/detail actions, the API and verification checks. Organization and deal deletion must preserve contacts. The explicit sample-data reset remains available.
 
 Concern review also confirmed that deleting a deal deletes its notes, calls, emails, follow-ups and stage history, including their appearances in contact timelines and on the dashboard. Its organization and contacts remain. Both intent and spec now record the rule, the confirmation requirement and the corresponding acceptance checks; deal deletion is no longer an open concern.
 
@@ -52,7 +54,7 @@ Three dashboard/pipeline mockup directions are available in `docs/mockups/`: Stu
 
 The mockups were visually inspected in Playwright and checked at 1600, 1280 and 1024 px. Shared interaction checks covered navigation, chart data, follow-up completion, required deal relationships, cent amounts, stage/probability changes, ordering, closing and reopening; no browser console errors were observed. These are temporary in-memory visual prototypes, not the implemented CRM: other record sections, full CRUD/activity workflows, pointer dragging and durable storage are not implemented. Application implementation remains outstanding.
 
-`docs/plan.md` now records the MVP implementation plan in four sections: Files that change, Order of work, Risks and Proof. Seven phases cover local foundations, persistence and seed data, record management, activity history, pipeline ordering, dashboard and final acceptance. Proof lists planned pytest, Vitest and Playwright coverage plus offline, restart, cross-platform and visual checks. This was documentation-only work; no application code was written or application tests run. Implementation remains outstanding.
+`docs/changes/mvp/plan.md` now records the MVP implementation plan in four sections: Files that change, Order of work, Risks and Proof. Seven phases cover local foundations, persistence and seed data, record management, activity history, pipeline ordering, dashboard and final acceptance. Proof lists planned pytest, Vitest and Playwright coverage plus offline, restart, cross-platform and visual checks. This was documentation-only work; no application code was written or application tests run. Implementation remains outstanding.
 
 
 ## Implementation in progress ? foundation (2026-12-17)
