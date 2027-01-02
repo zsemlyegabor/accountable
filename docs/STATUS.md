@@ -1,5 +1,13 @@
 # Current status (2026-12-31)
 
+## Checks and formatting (2027-01-02)
+
+The frontend's shared explicit `any` has been replaced with record, activity, dashboard and form types. `npm run check` now passes; the TanStack Table React Compiler compatibility warning remains.
+
+`npm run check` runs frontend Prettier, ESLint with recommended TypeScript and React Hooks rules, backend Ruff formatting and lint checks, and frontend TypeScript checking. `npm run format` applies Prettier and Ruff formatting. The existing formatting and Ruff findings were fixed. ESLint warns that TanStack Table is incompatible with React Compiler memoization. No rule was disabled.
+
+On Windows, `npm test` passed: 30 backend tests, 9 frontend tests, 7 process-harness tests and 21 Chrome tests, plus TypeScript checking. The existing Starlette deprecation warning remains.
+
 Repository guidance now points to `docs/STANDARDS.md`, and the review policy checks changes against it. This was documentation-only work; no application tests were run.
 
 The product specification is now the primary product reference, with the original MVP intent and plan collected under `docs/changes/mvp/`. Repository and review guidance now describe the change-folder workflow and flag code missing from the specification. This was documentation-only work; no application tests were run.

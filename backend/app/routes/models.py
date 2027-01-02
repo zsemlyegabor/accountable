@@ -1,10 +1,12 @@
 from datetime import date
 from typing import Literal
 from urllib.parse import urlparse
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 Stage = Literal["New", "Qualified", "Proposal", "Negotiation", "Won", "Lost"]
 Status = Literal["Lead", "Qualified", "Customer"]
+
 
 class Record(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -16,11 +18,13 @@ class Record(BaseModel):
             raise ValueError("Must not be blank")
         return value
 
+
 class Organization(Record):
     name: str = Field(min_length=1, max_length=200)
     website: str | None = Field(default=None, max_length=2000)
     industry: str | None = Field(default=None, max_length=2000)
     notes: str | None = Field(default=None, max_length=10000)
+
     @field_validator("website")
     @classmethod
     def website_valid(cls, value):
@@ -30,8 +34,10 @@ class Organization(Record):
                 raise ValueError("Must be an HTTP or HTTPS URL")
         return value
 
+
 class OrganizationPatch(Organization):
     name: str | None = Field(default=None, min_length=1, max_length=200)
+
 
 class Contact(Record):
     name: str = Field(min_length=1, max_length=200)
@@ -40,17 +46,21 @@ class Contact(Record):
     job_title: str | None = Field(default=None, max_length=2000)
     organization_id: str | None = Field(default=None, min_length=1, max_length=2000)
     status: Status = "Lead"
+
     @field_validator("email")
     @classmethod
     def valid_email(cls, value):
         import re
+
         if value is not None and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value):
             raise ValueError("Must be a valid email address")
         return value
 
+
 class ContactPatch(Contact):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     status: Status | None = None
+
 
 class Deal(Record):
     name: str = Field(min_length=1, max_length=200)
@@ -62,6 +72,7 @@ class Deal(Record):
     expected_close_date: date
     actual_close_date: date | None = None
     timezone: str = "UTC"
+
 
 class DealPatch(Record):
     name: str | None = Field(default=None, min_length=1, max_length=200)

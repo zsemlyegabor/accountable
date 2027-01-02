@@ -1,6 +1,7 @@
-﻿STAGES = ("New", "Qualified", "Proposal", "Negotiation", "Won", "Lost")
+STAGES = ("New", "Qualified", "Proposal", "Negotiation", "Won", "Lost")
 PROBABILITIES = dict(zip(STAGES, (10, 25, 50, 75, 100, 0)))
 CLOSED = frozenset(("Won", "Lost"))
+
 
 def transition(old, new, actual_date, today):
     if old not in PROBABILITIES or new not in PROBABILITIES:
