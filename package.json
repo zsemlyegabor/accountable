@@ -10,7 +10,8 @@
     "test": "node scripts/test.mjs",
     "seed": "node scripts/seed.mjs",
     "check": "node scripts/check.mjs",
-    "format": "node scripts/format.mjs"
+    "format": "node scripts/format.mjs",
+    "check:quick": "node scripts/check.mjs --quick"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0"

@@ -14,4 +14,6 @@ Update `docs/STATUS.md` when you finish a piece of work
 
 ## Tests
 
+- Run `npm run check` for formatting, lint, type, secret and complete test checks. `npm run check:quick` runs the same checks without end-to-end tests.
+
 - `npm test` must run all backend and frontend unit tests and all end-to-end tests, and exit with a nonzero status if any suite fails. Keep browser tests isolated from application data and manage their app processes automatically.

@@ -10,12 +10,17 @@ function command(executable, args) {
   });
 }
 const node = process.execPath;
+const quick = process.argv.includes("--quick");
+const npm = process.env.npm_execpath;
+if (!npm) throw new Error("Run this command through npm.");
 const suites = [
   { name: "Frontend formatting (Prettier)", run: command(node, ["node_modules/prettier/bin/prettier.cjs", "--check", "frontend"]) },
   { name: "Frontend lint (ESLint)", run: command(node, ["node_modules/eslint/bin/eslint.js", "--config", "frontend/eslint.config.js", "frontend"]) },
   { name: "Backend formatting (Ruff)", run: command(ruff, ["format", "--check", "backend"]) },
   { name: "Backend lint (Ruff)", run: command(ruff, ["check", "backend"]) },
   { name: "Frontend type check", run: command(node, ["node_modules/typescript/bin/tsc", "-p", "frontend/tsconfig.json"]) },
+  { name: "Secret scan (Gitleaks)", run: command(node, ["scripts/gitleaks.mjs"]) },
+  { name: quick ? "Tests (excluding end-to-end)" : "Tests (npm test)", run: command(node, [npm, "test", ...(quick ? ["--", "--quick"] : [])]) },
 ];
 const failures = await runSuites(suites);
 if (failures.length) {

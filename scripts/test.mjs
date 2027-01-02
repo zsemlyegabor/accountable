@@ -51,7 +51,7 @@ const suites = [
     if (!tests.length) throw new Error("No process harness tests found");
     return command(process.execPath, ["--test", ...tests]);
   } },
-  { name: "End-to-end tests (Playwright)", run: browserTests },
+  ...(process.argv.includes("--quick") ? [] : [{ name: "End-to-end tests (Playwright)", run: browserTests }]),
 ];
 const failures = await runSuites(suites);
 if (failures.length) {

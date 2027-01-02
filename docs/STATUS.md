@@ -2,6 +2,10 @@
 
 ## Checks and formatting (2027-01-02)
 
+`npm run check` now also scans the current tracked and non-ignored untracked files for secrets with Gitleaks, then runs `npm test`. Git-ignored files such as a local `.env` are excluded unless tracked. `npm run check:quick` runs the same checks and tests except Playwright end-to-end tests. Both commands require Git and Gitleaks on PATH; the scan covers the working tree, not Git history. An isolated scanner test verifies ignored `.env` handling and detection of a secret in an untracked file.
+
+Both check commands passed on Windows. The full check ran 30 backend tests, 9 frontend tests, 8 process-harness tests and 21 browser tests. The existing TanStack Table and Starlette warnings remain.
+
 The frontend's shared explicit `any` has been replaced with record, activity, dashboard and form types. `npm run check` now passes; the TanStack Table React Compiler compatibility warning remains.
 
 `npm run check` runs frontend Prettier, ESLint with recommended TypeScript and React Hooks rules, backend Ruff formatting and lint checks, and frontend TypeScript checking. `npm run format` applies Prettier and Ruff formatting. The existing formatting and Ruff findings were fixed. ESLint warns that TanStack Table is incompatible with React Compiler memoization. No rule was disabled.
