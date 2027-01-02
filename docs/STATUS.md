@@ -1,5 +1,9 @@
 # Current status (2026-12-31)
 
+## Continuous integration (2027-01-02)
+
+The push workflow scans the checked-out files for secrets before installing Node, uv and the project dependencies, then runs `npm run check:quick`. The workflow uses the latest uv and does not run browser end-to-end tests. The full `npm run check` passed locally on Windows, including 21 browser tests; the existing TanStack Table and Starlette warnings remain. GitHub Actions execution has not yet been verified on a push.
+
 ## Checks and formatting (2027-01-02)
 
 `npm run check` now also scans the current tracked and non-ignored untracked files for secrets with Gitleaks, then runs `npm test`. Git-ignored files such as a local `.env` are excluded unless tracked. `npm run check:quick` runs the same checks and tests except Playwright end-to-end tests. Both commands require Git and Gitleaks on PATH; the scan covers the working tree, not Git history. An isolated scanner test verifies ignored `.env` handling and detection of a secret in an untracked file.
